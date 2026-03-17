@@ -35,7 +35,7 @@ export const updateProfile = async (
     .single();
 
   if (error) throw new Error(`Failed to update profile: ${error.message}`);
-  return data;
+  return data as Profile;
 };
 
 export const deleteAccount = async (): Promise<void> => {

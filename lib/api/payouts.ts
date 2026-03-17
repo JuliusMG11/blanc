@@ -24,11 +24,13 @@ export const requestPayout = async (amount: number): Promise<Payout> => {
 
   if (amount < 20) throw new Error('Minimum payout is $20');
 
-  const { data: profile, error: profileError } = await supabase
+  const { data: profileData, error: profileError } = await supabase
     .from('profiles')
     .select('iban, swift, bic')
     .eq('id', user.id)
     .single();
+
+  const profile = profileData as { iban: string | null; swift: string | null; bic: string | null } | null;
 
   if (profileError || !profile?.iban) {
     throw new Error('Please add bank account details before requesting a payout');
@@ -47,5 +49,5 @@ export const requestPayout = async (amount: number): Promise<Payout> => {
     .single();
 
   if (error) throw new Error(`Failed to request payout: ${error.message}`);
-  return data;
+  return data as Payout;
 };

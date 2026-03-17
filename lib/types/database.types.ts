@@ -5,6 +5,8 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   public: {
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
     Tables: {
       profiles: {
         Row: {
@@ -28,7 +30,17 @@ export type Database = {
           deleted_at?: string | null;
           updated_at?: string | null;
         };
-        Update: Partial<Database['public']['Tables']['profiles']['Insert']>;
+        Update: {
+          id?: string;
+          display_name?: string | null;
+          avatar_url?: string | null;
+          iban?: string | null;
+          swift?: string | null;
+          bic?: string | null;
+          deleted_at?: string | null;
+          updated_at?: string | null;
+        };
+        Relationships: [];
       };
       posts: {
         Row: {
@@ -57,10 +69,18 @@ export type Database = {
           is_adult: boolean;
           expires_at: string;
         };
-        Update: Partial<Database['public']['Tables']['posts']['Insert']> & {
+        Update: {
+          title?: string;
+          file_url?: string;
+          preview_url?: string;
+          share_card_url?: string;
+          price?: number;
+          is_adult?: boolean;
+          expires_at?: string;
           deleted_at?: string | null;
           updated_at?: string | null;
         };
+        Relationships: [];
       };
       purchases: {
         Row: {
@@ -72,8 +92,16 @@ export type Database = {
           stripe_session_id: string;
           created_at: string;
         };
-        Insert: never;
-        Update: never;
+        // Created by Edge Function only — client never inserts
+        Insert: {
+          post_id: string;
+          buyer_id?: string | null;
+          amount_paid: number;
+          platform_fee: number;
+          stripe_session_id: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
       };
       wallets: {
         Row: {
@@ -82,8 +110,16 @@ export type Database = {
           balance: number;
           updated_at: string | null;
         };
-        Insert: never;
-        Update: never;
+        // Mutations via Edge Function only
+        Insert: {
+          user_id: string;
+          balance?: number;
+        };
+        Update: {
+          balance?: number;
+          updated_at?: string | null;
+        };
+        Relationships: [];
       };
       transactions: {
         Row: {
@@ -96,8 +132,17 @@ export type Database = {
           net_amount: number;
           created_at: string;
         };
-        Insert: never;
-        Update: never;
+        // Created by Edge Function only
+        Insert: {
+          post_id: string;
+          creator_id: string;
+          buyer_id?: string | null;
+          gross_amount: number;
+          platform_fee: number;
+          net_amount: number;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
       };
       payouts: {
         Row: {
@@ -119,10 +164,12 @@ export type Database = {
           swift: string;
           bic: string;
         };
-        Update: Partial<Database['public']['Tables']['payouts']['Insert']> & {
+        Update: {
           status?: 'pending' | 'processing' | 'completed' | 'rejected';
           deleted_at?: string | null;
+          updated_at?: string | null;
         };
+        Relationships: [];
       };
     };
   };

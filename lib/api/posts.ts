@@ -53,7 +53,7 @@ export const createPost = async (input: {
     .single();
 
   if (error) throw new Error(`Failed to create post: ${error.message}`);
-  return data;
+  return data as Post;
 };
 
 export const renewPost = async (id: string): Promise<void> => {

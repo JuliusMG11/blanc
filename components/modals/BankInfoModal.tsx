@@ -10,10 +10,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { colors, spacing, typography } from '@/constants/theme';
 import { useForm, Controller } from 'react-hook-form';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { colors, spacing, typography } from '@/constants/theme';
 import { updateProfile } from '@/lib/api/profiles';
 
 type FormData = { iban: string; swift: string; bic: string };
@@ -122,3 +122,18 @@ export const BankInfoModal = ({ visible, initialValues, onClose, onSaved }: Bank
     </Modal>
   );
 };
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  title: { ...typography.heading3, color: colors.foreground },
+  closeText: { ...typography.bodyBold, color: colors.primary },
+  content: { padding: spacing.md, gap: spacing.md },
+});
