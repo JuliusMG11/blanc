@@ -1,53 +1,76 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export const colors = {
+  // Brand
+  primary: '#6A2EFD',
+  primaryDark: '#4920B0',
+  gradientStart: '#12C2E9',
+  gradientEnd: '#6A2EFD',
 
-import { Platform } from 'react-native';
+  // Backgrounds
+  background: '#FFFFFF',
+  backgroundDark: '#121212',
+  surface: '#F4F4F4',
+  tabBar: '#282828',
+  tabIconActive: '#5A41A0',
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+  // Text
+  foreground: '#000000',
+  foregroundDark: '#121212',
+  muted: '#ABABAB',
+  onDark: '#FFFFFF',
 
+  // Borders
+  border: '#CACACA',
+
+  // Status
+  success: '#2DD36F',
+  warning: '#FFC409',
+  destructive: '#EB445A',
+} as const;
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 64,
+} as const;
+
+export const radius = {
+  sm: 8,
+  md: 12,
+  lg: 32,
+  full: 9999,
+} as const;
+
+export const typography = {
+  heading1: { fontSize: 32, fontWeight: '900' as const, fontStyle: 'italic' as const, textTransform: 'uppercase' as const },
+  heading2: { fontSize: 24, fontWeight: '700' as const },
+  heading3: { fontSize: 18, fontWeight: '800' as const },
+  bodyLarge: { fontSize: 18, fontWeight: '600' as const },
+  body: { fontSize: 16, fontWeight: '400' as const },
+  bodyBold: { fontSize: 16, fontWeight: '700' as const },
+  caption: { fontSize: 14, fontWeight: '700' as const },
+  micro: { fontSize: 12, fontWeight: '700' as const },
+  price: { fontSize: 42, fontWeight: '700' as const },
+} as const;
+
+// Backward compat for existing Expo template files
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: colors.foreground,
+    background: colors.background,
+    tint: colors.primary,
+    icon: colors.muted,
+    tabIconDefault: colors.muted,
+    tabIconSelected: colors.primary,
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    text: colors.onDark,
+    background: colors.backgroundDark,
+    tint: colors.primary,
+    icon: colors.muted,
+    tabIconDefault: colors.muted,
+    tabIconSelected: colors.primary,
   },
 };
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
